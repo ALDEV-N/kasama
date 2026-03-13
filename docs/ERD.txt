@@ -1,0 +1,58 @@
+KASAMA ERD (text)
+
+USERS (1) ──────────────── (∞) DELIVERY_REQUESTS
+  users.id  ─────────────── delivery_requests.user_id
+
+DELIVERY_REQUESTS (1) ──── (∞) SUSPICIOUS_LOGS
+  delivery_requests.id ─── suspicious_logs.request_id
+
+USERS (1) ──────────────── (∞) ACTIVITY_LOGS (optional)
+  users.id  ─────────────── activity_logs.user_id (nullable)
+
+Tables
+
+users
+- id (PK)
+- full_name
+- email (unique)
+- password (hashed)
+- role (USER | ADMIN)
+- created_at
+- updated_at
+
+delivery_requests
+- id (PK)
+- user_id (FK -> users.id)
+- sender_name
+- sender_contact
+- receiver_name
+- receiver_contact
+- pickup_address
+- dropoff_address
+- package_type
+- package_description
+- declared_value
+- delivery_date
+- payment_method
+- special_instructions (nullable)
+- status (PENDING | UNDER_REVIEW | APPROVED | REJECTED | IN_PROCESS | COMPLETED)
+- risk_score (0-100)
+- is_suspicious (boolean)
+- suspicious_reasons (JSON array of strings)
+- created_at
+- updated_at
+
+suspicious_logs
+- id (PK)
+- request_id (FK -> delivery_requests.id)
+- reason (string)
+- score (int)
+- created_at
+
+activity_logs (optional)
+- id (PK)
+- user_id (nullable FK -> users.id)
+- action (string)
+- metadata (JSON)
+- created_at
+
